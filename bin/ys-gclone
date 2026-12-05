@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 
-reponame="${1}"
+set -euo pipefail
+
+reponame="${1:-}"
 if [ -z "${reponame}" ];
 then
-  echo "usage:\n\t${0} <github repo name>"
+  printf 'usage:\n\t%s <github repo name>\n' "${0}"
   exit 1
 fi
 

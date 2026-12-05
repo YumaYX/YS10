@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 if [[ ! -f Dockerfile ]]; then
     echo "Error: Dockerfile does not exist." >&2
     exit 1
@@ -7,4 +9,9 @@ fi
 
 mkdir -p work
 
-podman image list | grep 'localhost/ocmyapp' && podman run -it --rm -v ./work:/work:Z -w /work --name myapp-container${$} ocmyapp
+if ! podman image exists ocmyapp; then
+    echo "Error: image 'ocmyapp' does not exist. Run ys-ocbuild first." >&2
+    exit 1
+fi
+
+podman run -it --rm -v ./work:/work:Z -w /work --name "myapp-container$$" ocmyapp

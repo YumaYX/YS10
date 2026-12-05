@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 
-[ -f Dockerfile ] && { echo "Error: Dockerfile already exists." >&2; exit 1; }
+set -euo pipefail
+
+if [ -f Dockerfile ]; then
+    echo "Error: Dockerfile already exists." >&2
+    exit 1
+fi
 
 cat <<'DOCKEREOF' > Dockerfile
 FROM almalinux:9
@@ -13,22 +18,7 @@ RUN npm install -g opencode-ai@latest \
     && npm install -g @modelcontextprotocol/server-filesystem
 
 RUN mkdir -p ~/.config/opencode \
-    && cat <<'EOF' > ~/.config/opencode/opencode.json
-{
-  "mcp": {
-    "filesystem": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "/work"
-      ],
-      "enabled": true
-    }
-  }
-}
-EOF
+    && printf '%s\n' '{"mcp":{"filesystem":{"type":"local","command":["npx","-y","@modelcontextprotocol/server-filesystem","/work"],"enabled":true}}}' > ~/.config/opencode/opencode.json
 
 WORKDIR /work
 CMD ["opencode"]

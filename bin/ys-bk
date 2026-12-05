@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 
-if [ $# -ne 1 ]; then
+set -euo pipefail
+
+if [ "$#" -ne 1 ]; then
   echo "usage:" 1>&2
   echo "${0} <file name | dir name>" 1>&2
   exit 1
 fi
 
 target="${1}"
-ls "${target}" > /dev/null || exit 2
+[ -e "${target}" ] || exit 2
 
 backupdir="/tmp/bk"
 mkdir -p "${backupdir}"
-backup=${backupdir}/$(basename ${target}).$(date +%F-%T).tar.gz
+backup=${backupdir}/$(basename -- "${target}").$(date +%F-%H%M%S).tar.gz
 
 if [ -e "${backup}" ]; then
   echo "Error." 1>&2

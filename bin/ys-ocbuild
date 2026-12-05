@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 if [[ ! -f Dockerfile ]]; then
     echo "Error: Dockerfile does not exist." >&2
     exit 1
 fi
 
-podman ps -a | grep -v CONTAINER | grep 'ocmyapp' | awk '{print $1}' | xargs -I@ podman rm @
-podman image list | grep -v CONTAINER | grep 'ocmyapp' | awk '{print $1}' | xargs -I@ podman rmi @
+podman ps -a --filter name=ocmyapp --format '{{.ID}}' | xargs -r podman rm -f
+podman images --filter reference=ocmyapp --format '{{.ID}}' | xargs -r podman rmi -f
 
 podman build -t ocmyapp .
 

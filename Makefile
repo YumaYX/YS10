@@ -6,8 +6,7 @@ DESTS  := $(SRCS:$(SRCDIR)%=$(DSTDIR)%)
 .PHONY: list install clean
 
 list:
-	@cat makefile
-	chmod 755 $(SRCS)
+	@cat Makefile
 
 install: $(DESTS)
 
