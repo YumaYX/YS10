@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-tar xvf /samba/share/work.xz -C /
-
-

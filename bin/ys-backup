@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-
-target='/work'
-
-ls "${target}" > /dev/null && tar jcf /samba/share/work.xz "${target}"
-

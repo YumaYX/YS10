@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-rsync -av --exclude='.git' "$1"/ "$2"
-#rsync -av --delete --exclude='.git' "$1"/ "$2"
-
