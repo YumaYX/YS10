@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ "$#" -ne 1 ]; then
+    printf 'usage:\n\t%s <directory>\n' "${0}"
+    exit 1
+fi
+
+mv -v "${1}" work
+
