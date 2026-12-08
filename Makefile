@@ -1,5 +1,5 @@
 SRCDIR := bin/
-DSTDIR := /usr/local/bin/
+DSTDIR := $(HOME)/bin/
 SRCS   := $(wildcard $(SRCDIR)*)
 DESTS  := $(SRCS:$(SRCDIR)%=$(DSTDIR)%)
 
@@ -13,5 +13,8 @@ install: $(DESTS)
 clean:
 	rm -f $(DESTS)
 
-$(DSTDIR)%: $(SRCDIR)%
+$(DSTDIR):
+	mkdir -p $(DSTDIR)
+
+$(DSTDIR)%: $(SRCDIR)% | $(DSTDIR)
 	install -m 755 $< $@

@@ -6,12 +6,14 @@ executable command-line tools
 
 ```sh
 git clone https://github.com/YumaYX/YS10.git && cd YS10
-sudo make install
+make install
 ```
+
+コマンドは `$HOME/bin` にインストールされます。`$HOME/bin` に PATH が通っていない場合は、シェルの設定ファイルに追加してください。
 
 ## uninstall
 
 ```sh
-sudo make clean
+make clean
 ```
 
