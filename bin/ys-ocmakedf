@@ -8,7 +8,7 @@ if [ -f Dockerfile ]; then
 fi
 
 cat <<'DOCKEREOF' > Dockerfile
-FROM almalinux:9
+FROM almalinux:latest
 
 RUN dnf -y update \
     && dnf -y install nodejs npm make git \
