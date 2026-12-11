@@ -1,5 +1,5 @@
 SRCDIR := bin/
-DSTDIR := $(HOME)/bin/
+DSTDIR := $(HOME)/.local/bin/
 SRCS   := $(wildcard $(SRCDIR)*)
 DESTS  := $(SRCS:$(SRCDIR)%=$(DSTDIR)%)
 
